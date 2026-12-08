@@ -1,12 +1,9 @@
 'use client';
 import Image from "next/image";
-import TikTokEmbed from "./components/Tiktok";
+import Link from "next/link";
 import CodeBlock from "./components/codeblock";
 import { useState, useEffect } from "react";
-
-import proj1pic1 from '../../public/images/mesh1.jpeg';
-import proj1pic2 from '../../public/images/mesh4.jpeg';
-import proj2pic1 from '../../public/images/board.png';
+import { projects } from "../data/projects";
 
 export default function Home() {
   const [scrollPosition, setScrollPosition] = useState(0);
@@ -33,7 +30,7 @@ export default function Home() {
       <div className="relative flex flex-col items-center justify-start w-full max-w-5xl px-6 sm:px-10 py-10 sm:py-16 gap-8 sm:gap-10">
         <div className="flex w-full justify-end">
           <div className="meta-pill">
-            Last Updated: 9/17/2026
+            Last Updated: 12/8/2026
           </div>
         </div>
 
@@ -61,89 +58,53 @@ export default function Home() {
         </header>
 
         <main className="flex flex-col items-center w-full gap-8 sm:gap-10">
-          <section className="site-card flex flex-col items-center justify-center w-full gap-5 sm:gap-6" id="project1" aria-labelledby="project1-title">
-            <div className="flex items-center gap-3 max-w-3xl text-center">
-              <span className="project-number" aria-hidden="true">1</span>
-              <h2 id="project1-title" className="relative text-2xl sm:text-3xl font-bold text-black tracking-tight">
-                Altoids Tin Meshtastic Node
-              </h2>
+          <section className="site-card flex flex-col w-full gap-4 sm:gap-5" aria-labelledby="projects-heading">
+            <div id="projects-heading" className="section-label">
+              PROJECTS
             </div>
-            <a
-              className="project-link"
-              href="https://github.com/jpsteckel/mintastic"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open the Mintastic project on GitHub"
-            >
-              <span>Explore Mintastic</span>
-              <span className="project-link-arrow" aria-hidden="true">-&gt;</span>
-            </a>
-            <Image
-              src={proj1pic1}
-              alt="Altoids Tin Meshtastic Node"
-              width={600}
-              className="project-image" />
-            <div className="section-label relative text-center">
-              DESCRIPTION
-            </div>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              I&apos;ve designed this custom meshtastic node to fit inside an Altoids tin. The node is based on the ESP32 microcontroller and SX1262 LoRa transceiver. The node is powered by a 3.7V LiPo battery and has a built-in charging circuit. The node is also equipped with a small LCD display to show the current status of the node and the mesh network.
-            </p>
-            <div className="section-label relative text-center">
-              STATUS
-            </div>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              After assembly and testing, I found two design errors that, while not stopping the board from functioning, will call for some redesigning.
-            </p>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              First, when I changed from a linear regulator to a switching one, I forgot to make sure the minimum input voltage matched with the battery voltage (3.7V). To fix this for testing, I&apos;ve removed the battery circuitry and soldered the 5V USB power directly to the V_BAT node. This works, but removes battery powered capabilities.
-            </p>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              Second, the WIO-SX1262 LoRa module I had selected has an on-module IPEX connector which the RF pin is connected to, meaning the SMA connector I added is disconnected. I found that there is a WIO-SX1262-N module that has the external antenna connection present, which I will use in the future. For now, I&apos;ll just buy an IPEX UHF antenna and use it for testing.
-            </p>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              The main lesson I&apos;ve learned from this project is the importance of reviewing my circuits with AI before sending them to be manufactured. I intended to do this project without use of AI, mostly in an effort to learn, but after the release of software like T3CAD (now Backplane), and GPT-6 Astra, the role that AI can play in hardware design is increasingly obvious. In the future, I will always use AI to review my boards and catch errors before fabrication. While it can&apos;t design circuits itself, it can certainly read through datasheets much faster than I can.
-            </p>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              Finally, I designed this device without knowing how I would assemble it. For certain components, I chose packages that were much to small to hand-solder realistically (Yes, I hand-soldered 0201 resistors.) I now have the capability to use a hot plate and solder paste to assemble a board, but I will also put more thought into the packages I choose.
-            </p>
-            <Image
-              src={proj1pic2}
-              alt="Altoids Tin Meshtastic Node"
-              width={600}
-              className="project-image" />
-          </section>
-
-          <section className="site-card flex flex-col items-center justify-center w-full gap-5 sm:gap-6" id="project2" aria-labelledby="project2-title">
-            <div className="flex items-center gap-3 max-w-3xl text-center">
-              <span className="project-number" aria-hidden="true">2</span>
-              <h2 id="project2-title" className="relative text-2xl sm:text-3xl font-bold text-black tracking-tight">
-                University of Delaware Bus Departure Board
-              </h2>
-            </div>
-            <div className="flex flex-col md:flex-row items-center md:items-start justify-center w-full gap-6">
-              <Image
-                src={proj2pic1}
-                alt="Bus Departure Board"
-                width={400}
-                className="project-image max-w-[400px]" />
-              <div className="relative flex flex-col items-center text-sm sm:text-base font-bold text-black text-center w-full max-w-md">
-                Video I made documenting the process:
-                <TikTokEmbed />
-              </div>
-            </div>
-            <div className="section-label relative text-center">
-              DESCRIPTION
-            </div>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              I created this bus departure board using an ESP32 and a 128x160 OLED screen. The board displays real-time bus departure information, including the current time, bus route, and departure time. I developed and deployed an AWS Lambda function to scrape data from the university&apos;s ETA Transit website and act as an API for the ESP32, which fetches the data every minute and updates the display. The project was built using Python, Docker, the Arduino IDE and C++ programming language.
-            </p>
-            <div className="section-label relative text-center">
-              STATUS
-            </div>
-            <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-              I am finished with this project. I&apos;ve designed a housing for the board and used it successfully for a few months to check bus departure times while living on campus. I plan to make a second version of the board with a larger, realistic screen and more features, such as displaying the current location of the bus on a map. I may decide to track a larger transit system such as MTA as well in this future version.
-            </p>
+            <ul className="flex flex-col divide-y divide-black/10 w-full">
+              {projects.map((project) => (
+                <li key={project.slug} className="py-2 first:pt-0 last:pb-0">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="project-list-item group"
+                  >
+                    <div className="project-thumb">
+                      {project.thumbnail ? (
+                        <Image
+                          src={project.thumbnail}
+                          alt={project.thumbnailAlt}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="project-thumb-placeholder" aria-hidden="true">
+                          TBD
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0 flex flex-col gap-1">
+                      <div className="flex items-center gap-2.5">
+                        <span className="project-number" aria-hidden="true">
+                          {project.number}
+                        </span>
+                        <h2 className="text-lg sm:text-xl font-bold text-black tracking-tight">
+                          {project.title}
+                        </h2>
+                      </div>
+                      <p className="page-copy text-xs sm:text-sm line-clamp-2">
+                        {project.shortDescription}
+                      </p>
+                    </div>
+                    <span
+                      className="project-link-arrow hidden sm:inline-flex text-sm font-bold text-black/70 shrink-0"
+                      aria-hidden="true"
+                    >
+                      -&gt;
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="w-full" aria-labelledby="noise-title">
@@ -165,6 +126,7 @@ export default function Home() {
                   <li><strong>uMouse</strong> is the normalized mouse position from (-1, -1) to (1, 1) on the screen.</li>
                   <li><strong>uTime</strong> is the elapsed time in seconds.</li>
                 </ul>
+                It doesn&apos;t look great, but this was the first thing I programmed in Javascript in high school so I kept it
               </div>
             </div>
           </section>
