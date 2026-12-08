@@ -28,7 +28,7 @@ export default function revernContent() {
         DESCRIPTION
       </div>
       <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-        I'm building a digital reverb guitar pedal using an STM32H7 microcontroller, programmed in C using the CMSIS framework.
+        I&apos;m building a digital reverb guitar pedal using an STM32H7 microcontroller, programmed in C using the CMSIS framework.
       </p>
 
       <div className="section-label relative text-center">
