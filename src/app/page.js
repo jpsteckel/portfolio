@@ -43,7 +43,7 @@ export default function Home() {
           <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
             Electrical Engineering student at the University of Delaware with hands-on experience in RF communications, PCB design, embedded
             systems, and firmware development. Demonstrated ability to lead technical subteams and deliver measurable results on real-world
-            space systems and embedded hardware projects. Seeking an internship in aerospace or defense engineering.        </p>
+            space systems and embedded hardware projects. Seeking an internship for 2027.     </p>
           <a
             className="project-link"
             href="https://github.com/jpsteckel/resume-public/blob/main/resume.pdf"
