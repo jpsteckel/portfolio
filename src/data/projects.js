@@ -12,11 +12,11 @@ export const projects = [
     thumbnail: proj3pic1,
     thumbnailAlt: 'Project #1 thumbnail placeholder',
     isTemplate: false,
-    // externalLink: {
-    //   href: 'https://github.com/jpsteckel/...',
-    //   label: 'Explore Project',
-    //   ariaLabel: 'Open project on GitHub',
-    // },
+    externalLink: {
+      href: 'https://github.com/jpsteckel/DigitalReverb',
+      label: 'GitHub Repository',
+      ariaLabel: 'Open project on GitHub',
+    },
   },
   {
     slug: 'mintastic',
