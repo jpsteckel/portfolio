@@ -32,8 +32,8 @@ export default function revernContent() {
       </p>
 
       <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-        Here is a dry guitar signal (synthesized), and its resulting HIL test output (USB Audio Class):
-        <video controls src="/images/guitar_example.mp4" />
+        Here is a dry guitar signal (synthesized), and its resulting hardware-in-loop test output from the STM32 (USB Audio Class):
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/NB_0nXvHtb8?si=3XAOB1IVt9_JFtRb" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
         More information on this project will be in the documentation within the {" "}
         <a href="https://github.com/jpsteckel/DigitalReverb" target="_blank" rel="noopener noreferrer" className="text-blue-500 underline">
