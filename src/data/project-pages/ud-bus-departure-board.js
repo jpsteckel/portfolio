@@ -29,7 +29,7 @@ export default function BusDepartureBoardContent() {
         STATUS
       </div>
       <p className="page-copy relative text-sm sm:text-base max-w-3xl text-center">
-        I am finished with this project. I&apos;ve designed a housing for the board and used it successfully for a few months to check bus departure times while living on campus. I plan to make a second version of the board with a larger, realistic screen and more features, such as displaying the current location of the bus on a map. I may decide to track a larger transit system such as MTA as well in this future version.
+        I am finished with this project. I&apos;ve designed a housing for the board and used it successfully for a few months to check bus departure times while living on campus. I plan to make a second version of the board with a larger dot-matrix display and more features, such as displaying the current location of the bus on a map. I may decide to track a larger transit system such as MTA as well in this future version.
       </p>
     </>
   );
